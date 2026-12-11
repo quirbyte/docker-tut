@@ -27,7 +27,7 @@ async function initDb() {
 }
 
 app.get("/", (req: Request, res: Response) => {
-  res.send("Hello from " + os.hostname());
+  res.send("Hello from Soumyadip running on OS:" + os.hostname());
 });
 
 app.get("/health", async (req: Request, res: Response) => {
