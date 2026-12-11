@@ -11,13 +11,31 @@ jobs:
       - name : Checkout Code
         uses : actions/checkout@v4
 
-      - name : Deploy via SSH
+      - name : Login to ACR
+        uses : docker/login-action@v3
+        with :
+          registry : soumyadip.azurecr.io
+          username : ${{secrets.ACR_USERNAME}}
+          password : ${{secrets.ACR_PASSWORD}}
+      
+      - name : Build and Push Image
+        uses : docker/build-push-action@v6
+        with :
+          context : .
+          push : true
+          tags: |
+            soumyadip.azurecr.io/docker-tut-app:latest
+            soumyadip.azurecr.io/docker-tut-app:${{github.sha}}
+
+      - name : Pull and Run on Azure VM`
         uses : appleboy/ssh-action@v1.0.3
         with:
           host : ${{secrets.SSH_HOST}}
           username : azureuser
           key : ${{secrets.SSH_KEY}}
+          script_stop : true
           script : |
             cd ~/proj/docker-tut
-            git pull origin main
-            docker compose up -d --build
+            echo "${{ secrets.ACR_PASSWORD }}" | docker login soumyadip.azurecr.io -u "${{ secrets.ACR_USERNAME }}" --password-stdin
+            docker compose pull
+            docker compose up -d
