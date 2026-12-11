@@ -30,6 +30,10 @@ app.get("/", (req: Request, res: Response) => {
   res.send("Hello from Soumyadip running on OS:" + os.hostname());
 });
 
+app.get("/hi",(req:Request,res:Response)=>{
+  res.send("Hi from Soumyadip testing Azure Container registry through CI/CD")
+})
+
 app.get("/health", async (req: Request, res: Response) => {
   try {
     await pool.query("SELECT 1");
