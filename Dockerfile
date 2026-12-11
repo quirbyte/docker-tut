@@ -1,15 +1,15 @@
-from node:24-alpine
+FROM node:24-alpine
 
-workdir /app
+WORKDIR /app
 
-copy package.json package.json
+COPY package.json package.json
 
-run npm install
+RUN npm install
 
-copy . .
+COPY . .
 
-run npm run build
+RUN npm run build
 
-expose 3000
+EXPOSE 3000
 
-cmd ["node", "dist/index.js"]
+CMD ["node", "dist/index.js"]
